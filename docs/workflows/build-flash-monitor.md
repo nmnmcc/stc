@@ -22,10 +22,10 @@ task ports
 
 常见设备名：
 
-| 系统/芯片 | 常见端口 |
-|---|---|
-| Linux USB-TTL | `/dev/ttyUSB0` |
-| Linux CDC ACM | `/dev/ttyACM0` |
+| 系统/芯片     | 常见端口          |
+| ------------- | ----------------- |
+| Linux USB-TTL | `/dev/ttyUSB0`    |
+| Linux CDC ACM | `/dev/ttyACM0`    |
 | Windows CH340 | `COM3`、`COM4` 等 |
 
 Linux 下如果出现 `Permission denied`，通常需要把用户加入串口设备所在用户组：
@@ -74,6 +74,22 @@ task flash -- build/main.hex
 
 下载时如果 `stcgal` 停在等待连接状态，给目标板重新上电或复位。
 
+### STC89C516 实测参数
+
+本项目在 CH340 串口转换器和 STC89C516 上实测可用的下载参数：
+
+```sh
+PORT=/dev/ttyUSB0 STC_BAUD=4800 STCGAL_OPTS='-P stc89a' task flash
+```
+
+如果 Linux 下当前用户没有串口权限，可临时给当前 `/dev/ttyUSB0` 加 ACL：
+
+```sh
+run0 setfacl -m u:$(id -un):rw /dev/ttyUSB0
+```
+
+长期使用时仍建议把用户加入串口设备所在用户组。若手动重启时出现 `Input/output error`，通常是 CH340 也被断电并重新枚举；下载时尽量保持 USB 串口不掉线，只让目标 MCU 复位或重新上电进入 ISP。
+
 ## 5. 串口监视
 
 ```sh
@@ -87,4 +103,3 @@ MONITOR_BAUD=115200 task monitor
 ```
 
 退出 `picocom` 的默认方式是 `Ctrl-A` 后按 `Ctrl-X`。
-

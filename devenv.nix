@@ -24,6 +24,7 @@ in
     pkgs.minicom
     pkgs.picocom
     pkgs.pkg-config
+    pkgs.prettier
     pkgs.python3
     pkgs.srecord
     sdccPackage

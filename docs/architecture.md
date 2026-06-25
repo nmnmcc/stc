@@ -4,28 +4,28 @@
 
 ## 顶层结构
 
-| 路径 | 责任 |
-|---|---|
-| `src/` | 当前可编译固件源码 |
-| `build/` | 编译产物，运行 `task build` 生成 |
-| `Taskfile.yml` | 构建、下载、监视、清理、文档检查任务 |
-| `devenv.nix` | Nix/devenv 系统工具和环境变量 |
-| `devenv.yaml` | devenv 输入源配置 |
-| `pyproject.toml` | Python 工具依赖声明 |
-| `uv.lock` | Python 依赖锁定文件 |
-| `compile_flags.txt` | 编辑器/语言服务器 C 参数 |
-| `docs/` | Markdown 文档库和配套附件 |
+| 路径                | 责任                                         |
+| ------------------- | -------------------------------------------- |
+| `src/`              | 当前可编译固件源码                           |
+| `build/`            | 编译产物，运行 `task build` 生成             |
+| `Taskfile.yml`      | 构建、下载、监视、清理、文档格式化和检查任务 |
+| `devenv.nix`        | Nix/devenv 系统工具和环境变量                |
+| `devenv.yaml`       | devenv 输入源配置                            |
+| `pyproject.toml`    | Python 工具依赖声明                          |
+| `uv.lock`           | Python 依赖锁定文件                          |
+| `compile_flags.txt` | 编辑器/语言服务器 C 参数                     |
+| `docs/`             | Markdown 文档库和配套附件                    |
 
 ## 工具链分工
 
-| 层级 | 工具 | 说明 |
-|---|---|---|
-| 系统环境 | `devenv`、Nix | 提供 `sdcc`、`go-task`、`uv`、串口工具和 USB 相关库 |
-| Python 依赖 | `uv` | 锁定并运行 `stcgal[usb]` |
-| C 编译 | `sdcc`、`packihx`、`makebin` | 编译 MCS-51/8051 C 代码并生成 HEX/BIN |
-| 下载 | `stcgal` | 通过串口/USB 下载 STC 固件 |
-| 串口监视 | `picocom` | 打开目标板串口输出 |
-| 文档 | Markdown | Markdown 作为主文档，附件资料集中在 `docs/resources/attachments/` |
+| 层级        | 工具                         | 说明                                                                                   |
+| ----------- | ---------------------------- | -------------------------------------------------------------------------------------- |
+| 系统环境    | `devenv`、Nix                | 提供 `sdcc`、`go-task`、`uv`、串口工具和 USB 相关库                                    |
+| Python 依赖 | `uv`                         | 锁定并运行 `stcgal[usb]`                                                               |
+| C 编译      | `sdcc`、`packihx`、`makebin` | 编译 MCS-51/8051 C 代码并生成 HEX/BIN                                                  |
+| 下载        | `stcgal`                     | 通过串口/USB 下载 STC 固件                                                             |
+| 串口监视    | `picocom`                    | 打开目标板串口输出                                                                     |
+| 文档        | Markdown、Prettier           | Markdown 作为主文档，Prettier 负责格式化，附件资料集中在 `docs/resources/attachments/` |
 
 ## 构建流程
 
@@ -41,16 +41,16 @@ src/*.c
 
 默认变量来自 `Taskfile.yml`：
 
-| 变量 | 默认值 | 用途 |
-|---|---|---|
-| `PROJECT` | `main` | 输出文件名前缀 |
-| `SRC_DIR` | `src` | C 源码目录 |
-| `BUILD_DIR` | `build` | 构建输出目录 |
-| `STC_PORT` | `/dev/ttyUSB0` | 下载和串口默认设备 |
-| `STC_BAUD` | `115200` | 下载波特率 |
-| `MONITOR_BAUD` | `9600` | 串口监视波特率 |
-| `SDCCFLAGS` | `-mmcs51 --std-sdcc11 --model-small --opt-code-size --out-fmt-ihx` | SDCC 编译参数 |
-| `CPPFLAGS` | `-Iinclude` | 头文件搜索参数 |
+| 变量           | 默认值                                                             | 用途               |
+| -------------- | ------------------------------------------------------------------ | ------------------ |
+| `PROJECT`      | `main`                                                             | 输出文件名前缀     |
+| `SRC_DIR`      | `src`                                                              | C 源码目录         |
+| `BUILD_DIR`    | `build`                                                            | 构建输出目录       |
+| `STC_PORT`     | `/dev/ttyUSB0`                                                     | 下载和串口默认设备 |
+| `STC_BAUD`     | `115200`                                                           | 下载波特率         |
+| `MONITOR_BAUD` | `9600`                                                             | 串口监视波特率     |
+| `SDCCFLAGS`    | `-mmcs51 --std-sdcc11 --model-small --opt-code-size --out-fmt-ihx` | SDCC 编译参数      |
+| `CPPFLAGS`     | `-Iinclude`                                                        | 头文件搜索参数     |
 
 ## 资料与源码边界
 

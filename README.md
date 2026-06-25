@@ -8,6 +8,7 @@ Nix 只负责系统层工具和 C 层级依赖：
 - `picocom`/`minicom`：串口调试
 - `srecord`、`usbutils`、`libusb`：HEX/BIN、USB 和运行时库
 - `python`、`uv`、`go-task`：Python 解释器、依赖管理和任务入口
+- `prettier`：Markdown 文档格式化
 
 Python 依赖由 `uv` 管理并锁定在 `uv.lock`：
 
@@ -95,23 +96,27 @@ PORT=/dev/ttyUSB0 MONITOR_BAUD=115200 task monitor
 - [课件与视频资料](docs/reference/courseware.md)
 - [附件清单](docs/resources/inventory.md)
 
-文档库以 Markdown 为主，配套资料包、视频、工具、图片、Keil 工程和 HEX 等集中放在附件区。检查文档链接：
+文档库以 Markdown 为主，配套资料包、视频、工具、图片、Keil 工程和 HEX 等集中放在附件区。格式化和检查文档：
 
 ```sh
+task docs:format
+task docs:format:check
 task docs:check
 ```
 
 ## 常用命令
 
 ```sh
-task env         # 显示工具和默认值
-task sync        # 按 uv.lock 同步 Python 依赖
-task ports       # 列出常见串口和 USB 设备
-task clean       # 清理 build/
-task flash       # 编译并下载
-task monitor     # 用 picocom 打开串口
-task docs        # 列出文档入口
-task docs:check  # 检查 Markdown 本地链接
+task env               # 显示工具和默认值
+task sync              # 按 uv.lock 同步 Python 依赖
+task ports             # 列出常见串口和 USB 设备
+task clean             # 清理 build/
+task flash             # 编译并下载
+task monitor           # 用 picocom 打开串口
+task docs              # 列出文档入口
+task docs:format       # 用 Prettier 格式化 Markdown 文档
+task docs:format:check # 检查 Markdown 文档格式
+task docs:check        # 检查 Markdown 本地链接
 ```
 
 如果遇到 `Permission denied` 无法打开串口，把当前用户加入串口设备所在用户组。常见 Linux 发行版通常是 `dialout`：

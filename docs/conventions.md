@@ -28,7 +28,14 @@ task docs:check
 
 ## 文档格式
 
-新增资料优先写成 Markdown。需要整理外部文档时，可以通过 Nix 临时运行 pandoc：
+新增资料优先写成 Markdown，并在提交前运行 Prettier：
+
+```sh
+task docs:format
+task docs:format:check
+```
+
+需要整理外部文档时，可以通过 Nix 临时运行 pandoc：
 
 ```sh
 nix run nixpkgs#pandoc -- input.docx -t gfm --wrap=none -o output.md

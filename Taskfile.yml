@@ -34,6 +34,7 @@ tasks:
         printf "  go-task %s\n" "$(task --version)"
         "$SDCC" --version | head -n 1 | sed 's/^/  /'
         uv run --frozen stcgal --version 2>&1 | head -n 1 | sed 's/^/  /'
+        prettier --version | sed 's/^/  prettier /'
         echo
         echo "Tasks:"
         echo "  task sync                    Install Python dependencies"
@@ -42,6 +43,8 @@ tasks:
         echo "  task monitor [-- port]       Open serial monitor"
         echo "  task ports                   List likely serial ports"
         echo "  task docs                    List documentation entry points"
+        echo "  task docs:format             Format Markdown docs"
+        echo "  task docs:format:check       Check Markdown docs formatting"
         echo "  task docs:check              Check documentation links"
         echo
         echo "Defaults:"
@@ -194,6 +197,16 @@ tasks:
         print("Documentation links OK")
         PY
 
+  docs:format:
+    desc: Format Markdown docs with Prettier
+    cmds:
+      - prettier --write "docs/**/*.md"
+
+  docs:format:check:
+    desc: Check Markdown docs formatting with Prettier
+    cmds:
+      - prettier --check "docs/**/*.md"
+
   test:
     desc: Run environment smoke tests
     cmds:
@@ -205,5 +218,6 @@ tasks:
       - uv run --frozen stcgal --version
       - task: clean
       - task: build
+      - task: docs:format:check
       - task: docs:check
       - test -f "$BUILD_DIR/$PROJECT.hex"

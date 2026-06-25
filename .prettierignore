@@ -1,0 +1,10 @@
+.devenv/
+.direnv/
+.venv/
+build/
+result
+
+devenv.lock
+uv.lock
+
+docs/resources/attachments/

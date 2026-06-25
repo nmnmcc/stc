@@ -69,17 +69,18 @@ PORT=/dev/ttyUSB0 MONITOR_BAUD=115200 task monitor
 
 ## 常用命令
 
-| 命令 | 用途 |
-|---|---|
-| `task env` | 显示工具版本和默认变量 |
-| `task sync` | 同步 Python 依赖 |
-| `task build` | 编译 Intel HEX 固件 |
-| `task bin` | 生成二进制固件 |
-| `task flash` | 编译并下载 |
-| `task monitor` | 打开串口终端 |
-| `task ports` | 列出常见串口和 USB 设备 |
-| `task size` | 查看 SDCC 内存摘要 |
-| `task clean` | 清理 `build/` |
-| `task docs` | 列出 Markdown 文档入口 |
-| `task docs:check` | 检查 Markdown 本地链接 |
-
+| 命令                     | 用途                    |
+| ------------------------ | ----------------------- |
+| `task env`               | 显示工具版本和默认变量  |
+| `task sync`              | 同步 Python 依赖        |
+| `task build`             | 编译 Intel HEX 固件     |
+| `task bin`               | 生成二进制固件          |
+| `task flash`             | 编译并下载              |
+| `task monitor`           | 打开串口终端            |
+| `task ports`             | 列出常见串口和 USB 设备 |
+| `task size`              | 查看 SDCC 内存摘要      |
+| `task clean`             | 清理 `build/`           |
+| `task docs`              | 列出 Markdown 文档入口  |
+| `task docs:format`       | 格式化 Markdown 文档    |
+| `task docs:format:check` | 检查 Markdown 文档格式  |
+| `task docs:check`        | 检查 Markdown 本地链接  |

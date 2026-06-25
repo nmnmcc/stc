@@ -2,11 +2,11 @@
 
 实验资料分为三类：
 
-| 类别 | 入口 | 说明 |
-|---|---|---|
-| 基础实验例程 | [basic-examples.md](basic-examples.md) | 普中/51 常见外设实验包、源码附录和接线图 |
-| 精选实验与迁移提示 | [highlighted.md](highlighted.md) | LED、串口通信、串口跑马灯和 AD 等重点资料 |
-| 实验说明文档 | [../reference/source-documents/](../reference/source-documents/) | 实验说明、报告模板和调试资料 |
+| 类别               | 入口                                                             | 说明                                      |
+| ------------------ | ---------------------------------------------------------------- | ----------------------------------------- |
+| 基础实验例程       | [basic-examples.md](basic-examples.md)                           | 普中/51 常见外设实验包、源码附录和接线图  |
+| 精选实验与迁移提示 | [highlighted.md](highlighted.md)                                 | LED、串口通信、串口跑马灯和 AD 等重点资料 |
+| 实验说明文档       | [../reference/source-documents/](../reference/source-documents/) | 实验说明、报告模板和调试资料              |
 
 ## 使用原则
 
