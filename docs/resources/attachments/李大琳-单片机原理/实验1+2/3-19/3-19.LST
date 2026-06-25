@@ -1,0 +1,51 @@
+A51 MACRO ASSEMBLER  3_19                                                                 02/10/2010 17:07:26 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.01
+OBJECT MODULE PLACED IN ÊµÑé1\3-19\3-19.OBJ
+ASSEMBLER INVOKED BY: C:\Keil\C51\BIN\A51.EXE ÊµÑé1\3-19\3-19.asm
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ;¡¶µ¥Æ¬»úÔ­Àí¼°Ó¦ÓÃ-»ùÓÚProteusºÍKeil C¡·P57Ò³ÀÌâ3.19
+0000                   2             ORG     0000H
+0000 74FE              3             MOV     A,#0FEH ;ÏÂÐÐ³õÖµ
+0002 F590              4             MOV     P1,A
+0004 7A07              5             MOV     R2,#7
+0006 23                6     DOWN:   RL      A       ;ÏÂÐÐ·½Ïò
+0007 111A              7             ACALL   DEL50
+0009 F590              8             MOV     P1,A
+000B DAF9              9             DJNZ    R2,DOWN
+000D 7A07             10             MOV     R2,#7
+000F 03               11     UP:     RR      A       ;ÉÏÐÐ·½Ïò
+0010 111A             12             ACALL   DEL50   
+0012 F590             13             MOV     P1,A
+0014 DAF9             14             DJNZ    R2,UP
+0016 7A07             15             MOV     R2,#7
+0018 80EC             16             SJMP    DOWN
+                      17     
+001A 7FC8             18     DEL50:  MOV     R7,#200;ÑÓÊ±50ms        
+001C 7EFA             19     DEL1:   MOV     R6,#250;(Ô­À´Îª125£¬ÑÓÊ±50ms£¬ÎªÊ¹·ÂÕæÐ§¹ûÃ÷ÏÔ£¬ÐÞ¸ÄÎª250)
+001E DEFE             20             DJNZ    R6,$
+0020 DFFA             21             DJNZ    R7,DEL1
+0022 22               22             RET
+                      23             END
+A51 MACRO ASSEMBLER  3_19                                                                 02/10/2010 17:07:26 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DEL1 . . . . . . .  C ADDR   001CH   A   
+DEL50. . . . . . .  C ADDR   001AH   A   
+DOWN . . . . . . .  C ADDR   0006H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+UP . . . . . . . .  C ADDR   000FH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

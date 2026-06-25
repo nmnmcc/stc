@@ -1,0 +1,274 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    04/05/2025  17:22:27  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE main.obj, XPT2046.obj TO template RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  XPT2046.obj (XPT2046)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  template (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0005H     UNIT         ?DT?MAIN
+            DATA    000DH     0002H     UNIT         _DATA_GROUP_
+            IDATA   000FH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0096H     UNIT         ?PR?DATAPROS?MAIN
+            CODE    0896H     0055H     UNIT         ?C?LIB_CODE
+            CODE    08EBH     0045H     UNIT         ?PR?DIGDISPLAY?MAIN
+            CODE    0930H     0025H     UNIT         ?PR?_SPI_WRITE?XPT2046
+            CODE    0955H     0024H     UNIT         ?PR?SPI_READ?XPT2046
+            CODE    0979H     0024H     UNIT         ?PR?_READ_AD_DATA?XPT2046
+            CODE    099DH     000CH     UNIT         ?C_C51STARTUP
+            CODE    09A9H     000BH     UNIT         ?PR?_DELAY?MAIN
+            CODE    09B4H     000BH     UNIT         ?PR?SPI_START?XPT2046
+            CODE    09BFH     000AH     UNIT         ?CO?MAIN
+            CODE    09C9H     0008H     UNIT         ?PR?MAIN?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   template (MAIN)
+
+
+SEGMENT                             DATA_GROUP 
+  +--> CALLED SEGMENT             START    LENGTH
+-------------------------------------------------
+?C_C51STARTUP                     -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                     -----    -----
+  +--> ?PR?DATAPROS?MAIN
+  +--> ?PR?DIGDISPLAY?MAIN
+
+?PR?DATAPROS?MAIN                 000DH    0002H
+  +--> ?PR?_READ_AD_DATA?XPT2046
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  04/05/2025  17:22:27  PAGE 2
+
+
+  +--> ?CO?MAIN
+
+?PR?_READ_AD_DATA?XPT2046         -----    -----
+  +--> ?PR?_SPI_WRITE?XPT2046
+  +--> ?PR?SPI_READ?XPT2046
+
+?PR?DIGDISPLAY?MAIN               -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  template (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  C:09A9H         PUBLIC        _delay
+  D:00B8H         PUBLIC        IP
+  C:09C9H         PUBLIC        main
+  D:0009H         PUBLIC        disp
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:00A0H.2       PUBLIC        LSA
+  B:00A0H.3       PUBLIC        LSB
+  B:00A0H.4       PUBLIC        LSC
+  C:0800H         PUBLIC        datapros
+  D:00C8H         PUBLIC        T2CON
+  C:08EBH         PUBLIC        DigDisplay
+  C:09BFH         PUBLIC        smgduan
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        i
+  C:09A9H         LINE#         36
+  C:09A9H         LINE#         37
+  C:09A9H         LINE#         38
+  C:09B3H         LINE#         39
+  -------         ENDPROC       _DELAY
+  -------         PROC          DATAPROS
+  -------         DO            
+  D:000DH         SYMBOL        temp
+  D:0008H         SYMBOL        i
+  -------         ENDDO         
+  C:0800H         LINE#         47
+  C:0800H         LINE#         48
+  C:0800H         LINE#         51
+  C:0806H         LINE#         52
+  C:0806H         LINE#         53
+  C:0808H         LINE#         54
+  C:0811H         LINE#         55
+  C:0811H         LINE#         56
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  04/05/2025  17:22:27  PAGE 3
+
+
+  C:0813H         LINE#         57
+  C:082CH         LINE#         58
+  C:0854H         LINE#         59
+  C:087CH         LINE#         60
+  C:0895H         LINE#         61
+  -------         ENDPROC       DATAPROS
+  -------         PROC          DIGDISPLAY
+  -------         DO            
+  D:0005H         SYMBOL        i
+  -------         ENDDO         
+  C:08EBH         LINE#         70
+  C:08EBH         LINE#         71
+  C:08EBH         LINE#         73
+  C:08F7H         LINE#         74
+  C:08F7H         LINE#         75
+  C:0905H         LINE#         76
+  C:0905H         LINE#         77
+  C:0905H         LINE#         78
+  C:0909H         LINE#         79
+  C:0909H         LINE#         80
+  C:0911H         LINE#         81
+  C:0911H         LINE#         82
+  C:0915H         LINE#         83
+  C:0915H         LINE#         84
+  C:091BH         LINE#         85
+  C:091BH         LINE#         86
+  C:0922H         LINE#         87
+  C:0929H         LINE#         88
+  C:092CH         LINE#         89
+  C:092FH         LINE#         90
+  -------         ENDPROC       DIGDISPLAY
+  -------         PROC          MAIN
+  C:09C9H         LINE#         98
+  C:09C9H         LINE#         99
+  C:09C9H         LINE#         100
+  C:09C9H         LINE#         101
+  C:09C9H         LINE#         102
+  C:09CCH         LINE#         103
+  C:09CFH         LINE#         104
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        XPT2046
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  D:00A8H         PUBLIC        IE
+  B:00B0H.5       PUBLIC        CS
+  D:00B8H         PUBLIC        IP
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:00B0H.7       PUBLIC        DOUT
+  C:0979H         PUBLIC        _Read_AD_Data
+  C:0955H         PUBLIC        SPI_Read
+  B:00B0H.6       PUBLIC        CLK
+  C:0930H         PUBLIC        _SPI_Write
+  B:00B0H.4       PUBLIC        DIN
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  04/05/2025  17:22:27  PAGE 4
+
+
+  C:09B4H         PUBLIC        SPI_Start
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          SPI_START
+  C:09B4H         LINE#         9
+  C:09B4H         LINE#         10
+  C:09B4H         LINE#         11
+  C:09B6H         LINE#         12
+  C:09B8H         LINE#         13
+  C:09BAH         LINE#         14
+  C:09BCH         LINE#         15
+  C:09BEH         LINE#         16
+  -------         ENDPROC       SPI_START
+  -------         PROC          _SPI_WRITE
+  D:0007H         SYMBOL        dat
+  -------         DO            
+  D:0006H         SYMBOL        i
+  -------         ENDDO         
+  C:0930H         LINE#         24
+  C:0930H         LINE#         25
+  C:0930H         LINE#         27
+  C:0932H         LINE#         28
+  C:093EH         LINE#         29
+  C:093EH         LINE#         30
+  C:0949H         LINE#         31
+  C:094DH         LINE#         32
+  C:094FH         LINE#         34
+  C:0951H         LINE#         36
+  C:0954H         LINE#         37
+  -------         ENDPROC       _SPI_WRITE
+  -------         PROC          SPI_READ
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0006H         SYMBOL        dat
+  -------         ENDDO         
+  C:0955H         LINE#         45
+  C:0955H         LINE#         46
+  C:0955H         LINE#         47
+  C:0958H         LINE#         48
+  C:095AH         LINE#         49
+  C:095CH         LINE#         50
+  C:095CH         LINE#         51
+  C:0963H         LINE#         53
+  C:0965H         LINE#         54
+  C:0967H         LINE#         56
+  C:096DH         LINE#         58
+  C:0978H         LINE#         59
+  C:0978H         LINE#         60
+  -------         ENDPROC       SPI_READ
+  -------         PROC          _READ_AD_DATA
+  D:0007H         SYMBOL        cmd
+  -------         DO            
+  D:0007H         SYMBOL        i
+  D:0006H         SYMBOL        AD_Value
+  -------         ENDDO         
+  C:0979H         LINE#         68
+  C:0979H         LINE#         69
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  04/05/2025  17:22:27  PAGE 5
+
+
+  C:0979H         LINE#         72
+  C:097BH         LINE#         73
+  C:097DH         LINE#         74
+  C:0980H         LINE#         75
+  C:098FH         LINE#         76
+  C:0991H         LINE#         77
+  C:0992H         LINE#         78
+  C:0993H         LINE#         79
+  C:0995H         LINE#         80
+  C:0996H         LINE#         81
+  C:0997H         LINE#         82
+  C:099AH         LINE#         83
+  C:099CH         LINE#         84
+  C:099CH         LINE#         85
+  -------         ENDPROC       _READ_AD_DATA
+  -------         ENDMOD        XPT2046
+
+  -------         MODULE        ?C?UIDIV
+  C:0896H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?SPI_START?XPT2046
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0170H BYTE (17%) *
+******************************************************************************
+
+Program Size: data=16.0 xdata=0 code=468
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)

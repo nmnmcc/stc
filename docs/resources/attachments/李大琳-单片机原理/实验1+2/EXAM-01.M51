@@ -1,0 +1,60 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        04/29/2021  19:25:43  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE EXAM-01.obj TO EXAM-01
+
+
+INPUT MODULES INCLUDED:
+  EXAM-01.obj (EXAM_01)
+
+
+LINK MAP OF MODULE:  EXAM-01 (EXAM_01)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0075H     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  EXAM-01 (EXAM_01)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        EXAM_01
+  C:006AH         SYMBOL        DEL1
+  C:006CH         SYMBOL        DEL2
+  C:006EH         SYMBOL        DEL3
+  C:0068H         SYMBOL        DELAY
+  C:0056H         SYMBOL        LOOP
+  C:0050H         SYMBOL        MAIN
+  D:0080H         SYMBOL        P0
+  D:00A0H         SYMBOL        P2
+  C:0000H         LINE#         2
+  C:0050H         LINE#         5
+  C:0053H         LINE#         6
+  C:0056H         LINE#         8
+  C:0059H         LINE#         9
+  C:005CH         LINE#         10
+  C:005EH         LINE#         11
+  C:0061H         LINE#         12
+  C:0064H         LINE#         13
+  C:0066H         LINE#         14
+  C:0068H         LINE#         20
+  C:006AH         LINE#         22
+  C:006CH         LINE#         24
+  C:006EH         LINE#         26
+  C:0070H         LINE#         27
+  C:0072H         LINE#         28
+  C:0074H         LINE#         29
+  -------         ENDMOD        EXAM_01
+
+Program Size: data=8.0 xdata=0 code=117
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

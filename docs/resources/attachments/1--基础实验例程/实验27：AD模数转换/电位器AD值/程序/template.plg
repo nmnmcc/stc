@@ -1,0 +1,16 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\win10\Desktop\普中51-双核-A6开发板资料\5--实验程序\1--基础实验例程\实验27：AD模数转换\电位器AD值\程序\template.uvproj
+Project File Date:  04/05/2025
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling main.c...
+compiling XPT2046.c...
+linking...
+Program Size: data=16.0 xdata=0 code=428
+creating hex file from "template"...
+"template" - 0 Error(s), 0 Warning(s).

@@ -1,0 +1,61 @@
+A51 MACRO ASSEMBLER  EXAM_01                                                              04/29/2021 19:25:43 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.01
+OBJECT MODULE PLACED IN EXAM-01.OBJ
+ASSEMBLER INVOKED BY: C:\Keil\C51\BIN\A51.EXE EXAM-01.asm SET(SMALL) DEBUG EP
+
+LOC  OBJ            LINE     SOURCE
+
+0000                   1     ORG 0000H
+0000 0150              2     AJMP MAIN
+0050                   3     ORG 0050H
+0050                   4     MAIN:
+0050 7580FF            5     MOV P0,#0FFH ;¶Ë¿Ú³õÊ¼»¯
+0053 75A0FF            6     MOV P2,#0FFH
+0056                   7     LOOP:
+0056 758000            8     MOV P0,#00H ;LED ÏÔÊ¾
+0059 75A000            9     MOV P2,#00H
+005C 1168             10     ACALL DELAY ;ÑÓÊ±300ms
+005E 7580FF           11     MOV P0,#0FFH ;¹Ø±ÕLED ÏÔÊ¾
+0061 75A0FF           12     MOV P2,#0FFH
+0064 1168             13     ACALL DELAY ;ÑÓÊ±300ms
+0066 0156             14     AJMP LOOP
+                      15     ;------------------------------------------------
+                      16     ; ÑÓÊ±×Ó³ÌÐò
+                      17     ; ÑÓÊ±300ms (11.0592MHz)
+                      18     ;------------------------------------------------
+0068                  19     DELAY:
+0068 7D0A             20     MOV R5,#10      ;Ô­À´ÊÇ3£¬ÎªÊ¹·ÂÕæÐ§¹ûÃ÷ÏÔ£¬¸ÄÎª10ÑÓ³¤Ê±¼ä´ó¸Å3±¶
+006A                  21     DEL1:
+006A 7EC8             22     MOV R6,#200
+006C                  23     DEL2:
+006C 7FE6             24     MOV R7,#230
+006E                  25     DEL3:
+006E DFFE             26     DJNZ R7,DEL3 ;µÚÒ»²ãÑ­»·
+0070 DEFA             27     DJNZ R6,DEL2 ;µÚ¶þ²ãÑ­»·
+0072 DDF6             28     DJNZ R5,DEL1 ;µÚÈ²ãÑ­»·
+0074 22               29     RET
+                      30     END ;½áÊø
+A51 MACRO ASSEMBLER  EXAM_01                                                              04/29/2021 19:25:43 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+DEL1 . . . . . . .  C ADDR   006AH   A   
+DEL2 . . . . . . .  C ADDR   006CH   A   
+DEL3 . . . . . . .  C ADDR   006EH   A   
+DELAY. . . . . . .  C ADDR   0068H   A   
+LOOP . . . . . . .  C ADDR   0056H   A   
+MAIN . . . . . . .  C ADDR   0050H   A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

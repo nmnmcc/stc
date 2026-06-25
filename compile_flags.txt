@@ -1,0 +1,12 @@
+-xc
+-std=c11
+-ffreestanding
+-Iinclude
+-isystem
+.devenv/profile/share/sdcc/include/mcs51
+-isystem
+.devenv/profile/share/sdcc/include
+-include
+.vscode/sdcc-compat.h
+-Wno-unknown-attributes
+-Wno-ignored-attributes

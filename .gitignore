@@ -1,0 +1,16 @@
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# Python
+.venv/
+
+# Build artifacts
+build/
+
+# pre-commit
+.pre-commit-config.yaml

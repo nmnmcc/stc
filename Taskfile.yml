@@ -1,0 +1,209 @@
+version: "3"
+
+env:
+  PROJECT: '{{.PROJECT | default "main"}}'
+  SRC_DIR: '{{.SRC_DIR | default "src"}}'
+  BUILD_DIR: '{{.BUILD_DIR | default "build"}}'
+  STC_PORT: '{{.STC_PORT | default "/dev/ttyUSB0"}}'
+  STC_BAUD: '{{.STC_BAUD | default "115200"}}'
+  MONITOR_BAUD: '{{.MONITOR_BAUD | default "9600"}}'
+  STCGAL_OPTS: '{{.STCGAL_OPTS | default ""}}'
+  SDCCFLAGS: '{{.SDCCFLAGS | default "-mmcs51 --std-sdcc11 --model-small --opt-code-size --out-fmt-ihx"}}'
+  CPPFLAGS: '{{.CPPFLAGS | default "-Iinclude"}}'
+
+tasks:
+  default:
+    desc: Build firmware
+    cmds:
+      - task: build
+
+  sync:
+    desc: Sync Python dependencies with uv
+    cmds:
+      - uv sync --frozen
+
+  env:
+    desc: Show development environment information
+    cmds:
+      - |
+        echo "STC MCU development environment"
+        echo
+        echo "Tools:"
+        python --version | sed 's/^/  /'
+        uv --version | sed 's/^/  /'
+        printf "  go-task %s\n" "$(task --version)"
+        "$SDCC" --version | head -n 1 | sed 's/^/  /'
+        uv run --frozen stcgal --version 2>&1 | head -n 1 | sed 's/^/  /'
+        echo
+        echo "Tasks:"
+        echo "  task sync                    Install Python dependencies"
+        echo "  task                         Build $BUILD_DIR/$PROJECT.hex"
+        echo "  task flash [-- hex]          Flash with stcgal"
+        echo "  task monitor [-- port]       Open serial monitor"
+        echo "  task ports                   List likely serial ports"
+        echo "  task docs                    List documentation entry points"
+        echo "  task docs:check              Check documentation links"
+        echo
+        echo "Defaults:"
+        echo "  STC_PORT=$STC_PORT"
+        echo "  STC_BAUD=$STC_BAUD"
+        echo "  MONITOR_BAUD=$MONITOR_BAUD"
+
+  build:
+    desc: Build Intel HEX firmware
+    aliases:
+      - all
+    cmds:
+      - mkdir -p "$BUILD_DIR"
+      - |
+        set -eu
+        set -- "$SRC_DIR"/*.c
+        if [ ! -e "$1" ]; then
+          echo "No C sources found in $SRC_DIR" >&2
+          exit 1
+        fi
+
+        "$SDCC" $SDCCFLAGS $CPPFLAGS -o "$BUILD_DIR/$PROJECT.ihx" "$@"
+        "$PACKIHX" "$BUILD_DIR/$PROJECT.ihx" > "$BUILD_DIR/$PROJECT.hex"
+
+  bin:
+    desc: Build binary firmware image
+    deps:
+      - build
+    cmds:
+      - '"$MAKEBIN" -p "$BUILD_DIR/$PROJECT.ihx" "$BUILD_DIR/$PROJECT.bin"'
+
+  flash:
+    desc: Build and flash firmware
+    deps:
+      - build
+    cmds:
+      - |
+        set -eu
+        set -- {{.CLI_ARGS}}
+        hex="${1:-${HEX:-$BUILD_DIR/$PROJECT.hex}}"
+        port="${PORT:-$STC_PORT}"
+
+        if [ ! -f "$hex" ]; then
+          echo "Firmware not found: $hex" >&2
+          echo "Run: task build" >&2
+          exit 1
+        fi
+
+        echo "Flashing $hex via $port at $STC_BAUD baud"
+        echo "If stcgal waits for the target, power-cycle or reset the MCU into ISP mode."
+        uv run --frozen stcgal -p "$port" -b "$STC_BAUD" $STCGAL_OPTS "$hex"
+
+  monitor:
+    desc: Open serial monitor
+    cmds:
+      - |
+        set -eu
+        set -- {{.CLI_ARGS}}
+        port="${1:-${PORT:-$STC_PORT}}"
+        picocom -b "$MONITOR_BAUD" "$port"
+
+  ports:
+    desc: List likely serial ports and USB devices
+    cmds:
+      - |
+        echo "Serial ports:"
+        for dev in /dev/ttyUSB* /dev/ttyACM* /dev/ttyS*; do
+          [ -e "$dev" ] && printf "  %s\n" "$dev"
+        done
+
+        echo
+        echo "USB devices:"
+        lsusb
+
+  size:
+    desc: Show SDCC memory summary
+    deps:
+      - build
+    cmds:
+      - |
+        if [ -f "$BUILD_DIR/$PROJECT.mem" ]; then
+          sed -n '/^Area/,/^$/p' "$BUILD_DIR/$PROJECT.mem"
+        fi
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -rf "$BUILD_DIR"
+
+  docs:
+    desc: List documentation entry points
+    silent: true
+    cmds:
+      - |
+        echo "Documentation"
+        echo "  docs/README.md"
+        echo "  docs/getting-started.md"
+        echo "  docs/architecture.md"
+        echo "  docs/experiments/README.md"
+        echo "  docs/reference/courseware.md"
+        echo "  docs/resources/inventory.md"
+
+  docs:check:
+    desc: Check Markdown local links
+    silent: true
+    cmds:
+      - |
+        python - <<'PY'
+        import pathlib
+        import re
+        import sys
+        from urllib.parse import unquote
+
+        root = pathlib.Path(".").resolve()
+        docs = root / "docs"
+        markdown_links = re.compile(r"\[[^\]]+\]\((<[^>]+>|[^)]+)\)")
+        html_sources = re.compile(r"""(?:src|href)=["']([^"']+)["']""")
+        problems = []
+
+        def normalized_target(link_text):
+          target = link_text.strip()
+          if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+          if not target or target.startswith("#"):
+            return None
+          if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+            return None
+          target = target.split("#", 1)[0]
+          return unquote(target)
+
+        for md in sorted(docs.rglob("*.md")):
+          text = md.read_text(encoding="utf-8")
+          candidates = [m.group(1) for m in markdown_links.finditer(text)]
+          candidates.extend(m.group(1) for m in html_sources.finditer(text))
+          for link_text in candidates:
+            target = normalized_target(link_text)
+            if target is None:
+              continue
+            path = pathlib.Path(target)
+            candidate = (root / path.lstrip("/")) if path.is_absolute() else (md.parent / path)
+            if not candidate.exists():
+              problems.append(f"{md.relative_to(root)} -> {target}")
+
+        if problems:
+          print("Broken documentation links:", file=sys.stderr)
+          for problem in problems:
+            print(f"  {problem}", file=sys.stderr)
+          sys.exit(1)
+
+        print("Documentation links OK")
+        PY
+
+  test:
+    desc: Run environment smoke tests
+    cmds:
+      - task: sync
+      - python --version
+      - uv --version
+      - task --version
+      - '"$SDCC" --version | head -n 1'
+      - uv run --frozen stcgal --version
+      - task: clean
+      - task: build
+      - task: docs:check
+      - test -f "$BUILD_DIR/$PROJECT.hex"
