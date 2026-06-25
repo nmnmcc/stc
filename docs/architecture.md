@@ -47,8 +47,9 @@ src/*.c
 | `SRC_DIR`      | `src`                                                              | C 源码目录         |
 | `BUILD_DIR`    | `build`                                                            | 构建输出目录       |
 | `STC_PORT`     | `/dev/ttyUSB0`                                                     | 下载和串口默认设备 |
-| `STC_BAUD`     | `115200`                                                           | 下载波特率         |
-| `MONITOR_BAUD` | `9600`                                                             | 串口监视波特率     |
+| `STC_BAUD`     | `4800`                                                             | 下载波特率         |
+| `STCGAL_OPTS`  | `-P stc89a`                                                        | stcgal 下载参数    |
+| `MONITOR_BAUD` | `10375`                                                            | 串口监视波特率     |
 | `SDCCFLAGS`    | `-mmcs51 --std-sdcc11 --model-small --opt-code-size --out-fmt-ihx` | SDCC 编译参数      |
 | `CPPFLAGS`     | `-Iinclude`                                                        | 头文件搜索参数     |
 

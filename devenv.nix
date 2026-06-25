@@ -9,8 +9,9 @@ in
 {
   env = {
     STC_PORT = "/dev/ttyUSB0";
-    STC_BAUD = "115200";
-    MONITOR_BAUD = "9600";
+    STC_BAUD = "4800";
+    STCGAL_OPTS = "-P stc89a";
+    MONITOR_BAUD = "10375";
     SDCC = "${sdccPackage}/bin/sdcc";
     PACKIHX = "${sdccPackage}/bin/packihx";
     MAKEBIN = "${sdccPackage}/bin/makebin";

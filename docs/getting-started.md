@@ -58,8 +58,12 @@ task monitor
 默认参数：
 
 - `STC_PORT=/dev/ttyUSB0`
-- `STC_BAUD=115200`
-- `MONITOR_BAUD=9600`
+- `STC_BAUD=4800`
+- `STCGAL_OPTS=-P stc89a`
+- `MONITOR_BAUD=10375`
+
+默认下载配置来自实机验证的 CH340 + STC89C516：`stc89a + 4800`。其他芯片或下载器可在命令前临时覆盖 `STC_BAUD` 和 `STCGAL_OPTS`。
+默认串口监视波特率来自当前 STC89C516 与 Task02 的实测结果：`10375`。如果换用标准 `11.0592 MHz` 晶振或其他固件，可临时覆盖 `MONITOR_BAUD`。
 
 临时覆盖示例：
 

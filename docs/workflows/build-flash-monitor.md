@@ -76,7 +76,13 @@ task flash -- build/main.hex
 
 ### STC89C516 实测参数
 
-本项目在 CH340 串口转换器和 STC89C516 上实测可用的下载参数：
+本项目默认下载配置已经按 CH340 串口转换器和 STC89C516 的实测结果设置为 `stc89a + 4800`。默认情况下直接执行：
+
+```sh
+task flash
+```
+
+等价的显式参数写法是：
 
 ```sh
 PORT=/dev/ttyUSB0 STC_BAUD=4800 STCGAL_OPTS='-P stc89a' task flash
@@ -91,6 +97,9 @@ run0 setfacl -m u:$(id -un):rw /dev/ttyUSB0
 长期使用时仍建议把用户加入串口设备所在用户组。若手动重启时出现 `Input/output error`，通常是 CH340 也被断电并重新枚举；下载时尽量保持 USB 串口不掉线，只让目标 MCU 复位或重新上电进入 ISP。
 
 ## 5. 串口监视
+
+当前 STC89C516 在 Task02 串口配置下实测使用 `10375` 可以稳定读写，项目默认 `MONITOR_BAUD` 已设为 `10375`。
+如果当前 shell 仍保留旧的 `MONITOR_BAUD` 环境变量，先执行 `unset MONITOR_BAUD`，或重新进入 devenv/direnv 环境。
 
 ```sh
 task monitor

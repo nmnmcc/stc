@@ -5,9 +5,9 @@ env:
   SRC_DIR: '{{.SRC_DIR | default "src"}}'
   BUILD_DIR: '{{.BUILD_DIR | default "build"}}'
   STC_PORT: '{{.STC_PORT | default "/dev/ttyUSB0"}}'
-  STC_BAUD: '{{.STC_BAUD | default "115200"}}'
-  MONITOR_BAUD: '{{.MONITOR_BAUD | default "9600"}}'
-  STCGAL_OPTS: '{{.STCGAL_OPTS | default ""}}'
+  STC_BAUD: '{{.STC_BAUD | default "4800"}}'
+  MONITOR_BAUD: '{{.MONITOR_BAUD | default "10375"}}'
+  STCGAL_OPTS: '{{.STCGAL_OPTS | default "-P stc89a"}}'
   SDCCFLAGS: '{{.SDCCFLAGS | default "-mmcs51 --std-sdcc11 --model-small --opt-code-size --out-fmt-ihx"}}'
   CPPFLAGS: '{{.CPPFLAGS | default "-Iinclude"}}'
 
@@ -50,6 +50,7 @@ tasks:
         echo "Defaults:"
         echo "  STC_PORT=$STC_PORT"
         echo "  STC_BAUD=$STC_BAUD"
+        echo "  STCGAL_OPTS=$STCGAL_OPTS"
         echo "  MONITOR_BAUD=$MONITOR_BAUD"
 
   build:
